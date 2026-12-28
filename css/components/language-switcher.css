@@ -1,0 +1,51 @@
+/* ==========================================================
+   Language switcher (EN | ES)
+   ========================================================== */
+
+.language-switcher {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 55%, transparent);
+  border-radius: 999px;
+  background-color: var(--color-surface);
+  box-shadow: 0 0 24px -6px var(--color-accent);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+/* Globe icon */
+.language-switcher::before {
+  content: "";
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-inline: 0.5rem 0.25rem;
+  background-color: var(--color-accent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M2 12h20M12 2c3 3 4 6 4 10s-1 7-4 10c-3-3-4-6-4-10s1-7 4-10z'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M2 12h20M12 2c3 3 4 6 4 10s-1 7-4 10c-3-3-4-6-4-10s1-7 4-10z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.language-switcher__link {
+  padding: 0.375rem 0.875rem;
+  border-radius: 999px;
+  color: var(--color-text);
+  transition: background-color 0.2s ease;
+}
+
+.language-switcher__link:hover {
+  background-color: color-mix(in srgb, var(--color-accent) 18%, transparent);
+}
+
+.language-switcher__link[aria-current="true"] {
+  background-color: var(--color-accent);
+  color: var(--color-background);
+}
+
+/* On the home page it floats over the hero, top right */
+.language-bar {
+  position: absolute;
+  z-index: 20;
+  top: 1rem;
+  right: 1.5rem;
+}

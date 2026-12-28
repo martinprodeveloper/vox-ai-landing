@@ -1,0 +1,19 @@
+/* ==========================================================
+   Entry point of the site styles.
+   To add a component, create its file in components/
+   and import it here. Order matters: theme → base → components.
+   ========================================================== */
+
+@import url("theme.css");
+@import url("base.css");
+
+@import url("components/hero.css");
+@import url("components/backdrop.css");
+@import url("components/store-badge.css");
+@import url("components/phone.css");
+@import url("components/ripples.css");
+@import url("components/language-switcher.css");
+@import url("components/page-transition.css");
+@import url("components/page-header.css");
+@import url("components/article.css");
+@import url("components/site-footer.css");

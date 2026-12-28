@@ -1,0 +1,21 @@
+/* ==========================================================
+   Base page styles
+   ========================================================== */
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Keyboard focus, the same for every link and button */
+:where(a, button):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+:where(.article a, .page-header__home, .site-footer__link):focus-visible {
+  border-radius: 2px;
+}

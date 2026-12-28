@@ -1,0 +1,35 @@
+/* ==========================================================
+   Hero: main section with a soft glow on the image side.
+   On mobile the glow sits at the bottom, level with the phone.
+   ========================================================== */
+
+.hero {
+  background:
+    radial-gradient(38% 55% at 74% 50%, color-mix(in srgb, var(--color-glow) 20%, transparent), transparent 70%),
+    radial-gradient(26% 32% at 80% 72%, color-mix(in srgb, var(--color-glow-soft) 26%, transparent), transparent 70%),
+    var(--color-background);
+}
+
+@media (max-width: 1023px) {
+  .hero {
+    background:
+      radial-gradient(80% 38% at 50% 78%, color-mix(in srgb, var(--color-glow) 18%, transparent), transparent 70%),
+      var(--color-background);
+  }
+}
+
+/* App name and description */
+.hero__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.75rem, 1.6rem + 3.6vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.hero__description {
+  max-width: 30ch;
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  line-height: 1.5;
+  color: var(--color-muted);
+}

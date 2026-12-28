@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <!-- ── Metadata ── -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- EDIT: app name -->
+  <title>Vox AI</title>
+  <meta name="description" content="Tu asistente con IA, ahora en tu celular.">
+  <link rel="icon" type="image/png" href="../assets/robot_ai.png">
+  <link rel="apple-touch-icon" href="../assets/robot_ai.png">
+
+  <!-- ── Fonts ── -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Unbounded:wght@500;600&display=swap">
+
+  <!-- ── Site styles: utilities, theme and components (see css/main.css) ── -->
+  <link rel="stylesheet" href="../css/utilities.css">
+  <link rel="stylesheet" href="../css/main.css">
+  <script src="../js/page-transition.js"></script>
+
+</head>
+
+<body class="min-h-dvh flex flex-col">
+
+  <header class="language-bar">
+      <nav class="language-switcher" aria-label="Idioma">
+        <a class="language-switcher__link" href="../index.html" lang="en" hreflang="en" aria-label="English">EN</a>
+        <a class="language-switcher__link" href="index.html" lang="es" hreflang="es" aria-label="Español" aria-current="true">ES</a>
+      </nav>
+  </header>
+
+  <main class="flex-1 flex flex-col">
+
+    <!-- ═══════════════════════════════════════════════════════
+         SECTION: Hero
+         Decorative background, text, download buttons and image.
+         ═══════════════════════════════════════════════════════ -->
+    <section class="hero relative isolate overflow-hidden flex-1 flex items-center" aria-labelledby="hero-title">
+
+      <!-- ── Decorative background (css/components/backdrop.css) · to remove it, delete this block in both languages ── -->
+      <div class="backdrop" aria-hidden="true">
+        <div class="backdrop__dots"></div>
+        <div class="backdrop__dots backdrop__dots--lit"></div>
+      </div>
+
+      <div class="relative z-10 mx-auto w-full max-w-6xl px-6 py-16 grid items-center gap-12 lg:grid-cols-2 lg:gap-8">
+
+        <!-- ── Text and download buttons (hero.css, store-badge.css) ── -->
+        <div class="flex flex-col items-center text-center lg:items-start lg:text-left">
+          <!-- EDIT: app name and description -->
+          <h1 class="hero__title" id="hero-title">Vox AI</h1>
+          <p class="hero__description mt-5">Tu asistente con IA, ahora en tu celular.</p>
+
+          <div class="mt-10 flex flex-col sm:flex-row gap-3">
+            <!-- EDIT: once published, turn this <span> into an <a> with the Google Play link -->
+            <span class="store-badge">
+              <img class="store-badge__icon" src="../assets/icons/google-play.svg" alt="" width="26" height="26">
+              <span class="store-badge__text">
+                <span class="store-badge__caption">Disponible en</span>
+                <span class="store-badge__name">Google Play</span>
+              </span>
+            </span>
+
+            <!-- EDIT: once published, turn this <span> into an <a> with the App Store link -->
+            <span class="store-badge">
+              <img class="store-badge__icon" src="../assets/icons/apple.svg" alt="" width="26" height="26">
+              <span class="store-badge__text">
+                <span class="store-badge__caption">Descárgalo en</span>
+                <span class="store-badge__name">App Store</span>
+              </span>
+            </span>
+          </div>
+        </div>
+
+        <!-- ── Image: a phone with the app screen (phone.css, ripples.css) ── -->
+        <div class="phone-stage">
+          <div class="ripples" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="phone">
+            <div class="phone__island" aria-hidden="true"></div>
+            <div class="phone__screen">
+              <!-- EDIT: screenshot of your app -->
+              <img class="phone__screenshot" src="../assets/home-screen.png" alt="Pantalla de inicio de Vox AI">
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <!-- ═══════════ END OF SECTION: Hero ═══════════ -->
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SECTION: Footer (css/components/site-footer.css)
+       EDIT: year and name. This footer is repeated on every page:
+       if you change it, change it on all of them.
+       ═══════════════════════════════════════════════════════ -->
+  <footer class="site-footer">
+    <span>© 2026 Vox AI</span>
+    <nav class="site-footer__nav" aria-label="Información legal">
+      <a class="site-footer__link" href="terms.html">Términos de uso</a>
+      <a class="site-footer__link" href="privacy.html">Política de privacidad</a>
+      <a class="site-footer__link" href="support.html">Soporte</a>
+      <a class="site-footer__link" href="delete-account.html">Eliminar cuenta</a>
+    </nav>
+  </footer>
+  <!-- ═══════════ END OF SECTION: Footer ═══════════ -->
+
+</body>
+</html>

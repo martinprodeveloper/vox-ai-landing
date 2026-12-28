@@ -1,0 +1,51 @@
+/* ==========================================================
+   Store button (Google Play, App Store, ...)
+   A single style for every button: to add another
+   store, copy a .store-badge element in the HTML. Without a link yet, it is a <span>.
+   ========================================================== */
+
+.store-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: var(--store-badge-width);
+  height: var(--store-badge-height);
+  padding-inline: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  color: #FFFFFF;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+a.store-badge:hover {
+  border-color: color-mix(in srgb, var(--color-accent) 60%, transparent);
+  box-shadow: 0 0 24px -6px var(--color-accent);
+}
+
+.store-badge__icon {
+  width: 1.625rem;
+  height: 1.625rem;
+  flex-shrink: 0;
+}
+
+.store-badge__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.store-badge__caption {
+  font-size: 0.6875rem;
+  opacity: 0.7;
+}
+
+.store-badge__name {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .store-badge { transition: none; }
+}

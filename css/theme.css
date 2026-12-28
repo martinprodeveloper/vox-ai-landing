@@ -1,0 +1,33 @@
+/* ==========================================================
+   Brand theme
+   Brand values used across the site.
+   Current colors are taken from assets/robot_ai.png.
+   ========================================================== */
+
+:root {
+  /* Colors */
+  --color-background: #000B30;                       /* main background */
+  --color-surface: #000221;                  /* footer and buttons */
+  --color-phone-screen: #0A1D64;                   /* phone screen */
+  --color-glow: #4F8AE9;                     /* main glow */
+  --color-glow-soft: #4648B4;                /* secondary glow */
+  --color-accent: #82D3F9;                   /* rings, hover and focus */
+  --color-iridescent: #D98CF0;               /* iridescent: the pink of the robot ring */
+  --color-muted: #979BE7;                    /* secondary text */
+  --color-text: #E8F2FC;                     /* main text */
+  --color-border: rgb(255 255 255 / 0.15);   /* soft borders */
+
+  /* Typography */
+  --font-display: "Unbounded", system-ui, sans-serif;  /* app name */
+  --font-body: "Figtree", system-ui, sans-serif;       /* everything else */
+
+  /* Phone */
+  --phone-width: clamp(12rem, 6rem + 10vw, 15.5rem);
+
+  /* Store buttons */
+  --store-badge-width: 12.5rem;
+  --store-badge-height: 3.5rem;
+
+  /* Shape */
+  --radius: 0.875rem;
+}

@@ -1,0 +1,97 @@
+/* ==========================================================
+   Hero background decoration
+   - Aurora: blurred lights that move very slowly.
+   - Grain: subtle texture that keeps the gradient from looking flat.
+   - Dots: a fine grid that fades towards the edges.
+   - Spotlight: a light blue light that slowly crosses the grid
+     and lights up the dots it passes over.
+   It is only decorative (aria-hidden). To remove it, delete the
+   <div class="backdrop"> block in index.html and es/index.html.
+   ========================================================== */
+
+.backdrop {
+  --dots-gap: 22px;    /* space between dots */
+  --dots-x: 60%;       /* horizontal center of the dotted area */
+  --spot-size: 30rem;  /* spotlight size */
+
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ---------- Aurora ---------- */
+
+.backdrop::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(28% 34% at 18% 22%, color-mix(in srgb, var(--color-glow-soft) 50%, transparent), transparent 70%),
+    radial-gradient(24% 30% at 78% 28%, color-mix(in srgb, var(--color-glow) 30%, transparent), transparent 70%),
+    radial-gradient(30% 28% at 62% 88%, color-mix(in srgb, var(--color-iridescent) 16%, transparent), transparent 70%),
+    radial-gradient(22% 26% at 30% 80%, color-mix(in srgb, var(--color-accent) 10%, transparent), transparent 70%);
+  filter: blur(40px);
+  animation: backdrop-aurora 32s ease-in-out infinite alternate;
+}
+
+@keyframes backdrop-aurora {
+  to { transform: translate3d(3%, -3%, 0) rotate(6deg) scale(1.06); }
+}
+
+/* ---------- Grain ---------- */
+
+.backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.07;
+  mix-blend-mode: soft-light;
+}
+
+/* ---------- Dot grid ---------- */
+
+.backdrop__dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgb(255 255 255 / 0.16) 1px, transparent 1.6px);
+  background-size: var(--dots-gap) var(--dots-gap);
+  -webkit-mask: radial-gradient(ellipse 65% 75% at var(--dots-x) 45%, #000 25%, transparent 78%);
+          mask: radial-gradient(ellipse 65% 75% at var(--dots-x) 45%, #000 25%, transparent 78%);
+}
+
+/* ---------- Spotlight that crosses the grid ---------- */
+
+.backdrop__dots--lit {
+  background-image: radial-gradient(var(--color-accent) 1.2px, transparent 1.8px);
+  -webkit-mask: radial-gradient(circle closest-side, #000, transparent) no-repeat;
+          mask: radial-gradient(circle closest-side, #000, transparent) no-repeat;
+  -webkit-mask-size: var(--spot-size) var(--spot-size);
+          mask-size: var(--spot-size) var(--spot-size);
+  -webkit-mask-position: 75% 35%;
+          mask-position: 75% 35%;
+  animation: backdrop-sweep 16s ease-in-out infinite alternate;
+}
+
+@keyframes backdrop-sweep {
+  0%   { -webkit-mask-position: 55% 10%; mask-position: 55% 10%; }
+  50%  { -webkit-mask-position: 95% 60%; mask-position: 95% 60%; }
+  100% { -webkit-mask-position: 45% 95%; mask-position: 45% 95%; }
+}
+
+/* On narrow screens everything is centered */
+@media (max-width: 1023px) {
+  .backdrop {
+    --dots-x: 50%;
+    --spot-size: 22rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop::before,
+  .backdrop__dots--lit {
+    animation: none;
+  }
+}

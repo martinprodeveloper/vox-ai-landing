@@ -1,0 +1,27 @@
+/* ==========================================================
+   Soft fade between pages (for example, when changing language)
+   ========================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.45s;
+    animation-timing-function: ease;
+  }
+
+  /* Fallback, see js/page-transition.js */
+  .fade-pages body > * {
+    animation: page-in 0.45s ease backwards;
+    transition: opacity 0.25s ease;
+  }
+
+  .fade-pages.is-leaving body > * {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from { opacity: 0; }
+}
