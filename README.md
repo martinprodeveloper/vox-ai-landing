@@ -31,3 +31,9 @@ Open `index.html` in a browser.
 - Change every text in both languages.
 - A new utility class in the HTML must be added to `css/utilities.css`.
 - The store buttons have no link yet; add them once the app is published.
+
+## License
+
+Copyright (C) 2026 Pedro Martin Estupiñan Medina.
+
+Licensed under the GNU Affero General Public License v3.0. See [LICENSE](LICENSE).
