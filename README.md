@@ -30,7 +30,7 @@ Open `index.html` in a browser.
 
 - Change every text in both languages.
 - A new utility class in the HTML must be added to `css/utilities.css`.
-- The store buttons have no link yet; add them once the app is published.
+- The App Store button has no link yet; add it once the iOS app is published.
 
 ## License
 
